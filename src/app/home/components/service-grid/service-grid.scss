@@ -1,0 +1,65 @@
+.service-grid-section {
+  padding: 4rem 0;
+  background-color: var(--white);
+}
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.service-card {
+  background-color: var(--gray-50);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+  transition: transform 0.3s ease-in-out;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+}
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+.icon-container i {
+  font-size: 1.75rem;
+}
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.card-description {
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+}
+.card-link {
+  color: var(--secondary-color);
+  font-weight: 600;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+.card-link:hover {
+  color: #1d4ed8;
+}

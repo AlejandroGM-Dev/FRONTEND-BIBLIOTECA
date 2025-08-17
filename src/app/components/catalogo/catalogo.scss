@@ -1,0 +1,47 @@
+/* src/app/components/catalogo/catalogo.component.scss */
+
+.hero-section {
+    background: linear-gradient(45deg, #0f9b6b, #10b981);
+    min-height: 20vh; /* Altura más compacta */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para las tarjetas de libro */
+.book-card {
+  position: relative;
+}
+
+.book-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.book-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* El efecto solo se activa al pasar el mouse sobre la imagen */
+.book-cover:hover .book-overlay {
+  opacity: 1;
+}
+
+.card-body .text-warning i {
+  color: #ffc107;
+}
+
+.book-card-body-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}

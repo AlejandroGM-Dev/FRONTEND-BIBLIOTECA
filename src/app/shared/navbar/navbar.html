@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand d-flex align-items-center" routerLink="/">
+            <svg style="width: 2rem; height: 2rem;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 8C10 6.89543 10.8954 6 12 6H28C29.1046 6 30 6.89543 30 8V32L20 27L10 32V8Z" fill="#10b981"></path>
+                <path d="M16 14H24M16 18H24M16 22H20" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <span class="fs-4 fw-bold text-success ms-2">Lexia</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-success mx-lg-3" routerLink="/catalogo">Catálogo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-dark mx-lg-3" routerLink="/tienda">Tienda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-dark mx-lg-3" routerLink="/contacto">Contacto</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center">
+                <a routerLink="/login" class="btn btn-outline-success me-2" *ngIf="!auth.isLoggedIn()">Iniciar sesión</a>
+                <a routerLink="/registro" class="btn btn-success" *ngIf="!auth.isLoggedIn()">Crear cuenta</a>
+
+                <a routerLink="/usuario" class="btn btn-outline-success me-2" *ngIf="auth.isLoggedIn()">Mi perfil</a>
+                <button class="btn btn-success" (click)="logout()" *ngIf="auth.isLoggedIn()">Cerrar sesión</button>
+                
+                <div class="dropdown ms-3">
+                    <button class="btn btn-outline-success dropdown-toggle" type="button" id="cartDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge rounded-pill bg-success ms-1" *ngIf="totalItems > 0">{{ totalItems }}</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cartDropdown">
+                        <ng-container *ngIf="cartItems.length > 0; else emptyCart">
+                            <li *ngFor="let item of cartItems" class="dropdown-item d-flex align-items-center mb-2">
+                                <img [src]="item.book.image" alt="Portada del libro" style="width: 50px; height: 50px; object-fit: cover; margin-right: 10px;">
+                                <div class="d-flex flex-column flex-grow-1">
+                                    <h6 class="mb-0 fw-bold">{{ item.book.titulo }}</h6>
+                                    <small class="text-muted">{{ item.book.autor }}</small>
+                                </div>
+                                <span class="badge bg-secondary rounded-pill me-2">{{ item.quantity }}x</span>
+                                <span class="fw-bold text-success me-2">{{ item.book.price * item.quantity | currency:'COP':'symbol':'1.0-0' }}</span>
+                                <button class="btn btn-sm btn-outline-danger" (click)="removeItem(item)">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <a class="dropdown-item text-center fw-bold text-success" routerLink="/carrito">Ver Carrito</a>
+                        </ng-container>
+                        <ng-template #emptyCart>
+                            <li class="dropdown-item text-muted text-center">El carrito está vacío</li>
+                        </ng-template>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

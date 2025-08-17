@@ -1,0 +1,49 @@
+<section class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-lg" style="width: 28rem;">
+    <div class="card-body p-5">
+      <h2 class="card-title text-center mb-4 fw-bold text-success">Crear Cuenta</h2>
+      
+      <div *ngIf="successMessage" class="alert alert-success text-center" role="alert">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger text-center" role="alert">
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="nombre" 
+                 placeholder="Tu nombre completo"
+                 name="nombre"
+                 [(ngModel)]="userData.nombre" required>
+        </div>
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo Electrónico</label>
+          <input type="email" class="form-control" id="correo" 
+                 placeholder="ejemplo@correo.com"
+                 name="correo"
+                 [(ngModel)]="userData.correo" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input type="password" class="form-control" id="password" 
+                 placeholder="Mínimo 6 caracteres"
+                 name="password"
+                 [(ngModel)]="userData.password" required>
+        </div>
+        
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-success fw-bold">Registrarse</button>
+        </div>
+      </form>
+
+      <div class="mt-4 text-center">
+        <p class="mb-0">¿Ya tienes una cuenta?</p>
+        <a routerLink="/login" class="fw-bold text-success text-decoration-none">
+            Inicia sesión aquí
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

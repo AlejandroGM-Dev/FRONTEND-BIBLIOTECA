@@ -1,0 +1,41 @@
+<section class="hero-section text-center text-white py-4">
+    <div class="container py-4">
+        <h1 class="display-3 fw-bold mb-4">Acceso a Lexia</h1>
+        <p class="lead mb-4">Inicia sesión para acceder a tu biblioteca digital.</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-4">
+                <div class="card-body">
+                    <h2 class="card-title fw-bold text-center mb-4">Iniciar Sesión</h2>
+                    <form (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label for="correo" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="correo" placeholder="tu_correo@ejemplo.com"
+                                   name="correo" [(ngModel)]="credentials.correo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" placeholder="Ingresa tu contraseña"
+                                   name="password" [(ngModel)]="credentials.password" required>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success btn-lg">Acceder</button>
+                        </div>
+                        <div class="text-center">
+                            <a href="#" class="text-success text-decoration-none">¿Olvidaste tu contraseña?</a>
+                        </div>
+                    </form>
+                </div>
+                <hr class="my-4">
+                <div class="text-center">
+                    <p class="text-muted mb-2">¿No tienes una cuenta?</p>
+                    <a href="#" class="btn btn-outline-success">Crear una cuenta nueva</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

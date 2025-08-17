@@ -1,0 +1,78 @@
+<section class="hero-section text-center text-white py-4">
+    <div class="container py-4">
+        <h1 class="display-3 fw-bold mb-4">
+            Catálogo de Libros
+        </h1>
+        <p class="lead mb-4">
+            Explora una vasta colección de libros y audiolibros.
+        </p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row">
+        <aside class="col-lg-3 mb-4">
+            <div class="card shadow-sm sticky-top" style="top: 2rem;">
+                <div class="card-body">
+                    <h2 class="card-title h4 mb-4">Filtros</h2>
+                    
+                    <div class="mb-4">
+                        <h4 class="h6 text-muted mb-2">Buscar</h4>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Buscar libro..."
+                                   [(ngModel)]="searchTerm"
+                                   (input)="filterBooks()">
+                            <button class="btn btn-success" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="h6 text-muted mb-2">Género</h4>
+                        <ul class="list-unstyled">
+                            <li class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="ficcionCheck">
+                                <label class="form-check-label" for="ficcionCheck">Ficción</label>
+                            </li>
+                            <li class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="noFiccionCheck">
+                                <label class="form-check-label" for="noFiccionCheck">No Ficción</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                <div class="col" *ngFor="let book of filteredBooks">
+                    <div class="card h-100 shadow-sm border-0 book-card">
+                        <div class="book-cover">
+                            <img [src]="book.image" class="card-img-top p-3" [alt]="book.titulo" style="height: 250px; object-fit: contain;">
+                            <div class="book-overlay">
+                                <button class="btn btn-light rounded-circle shadow-sm">
+                                    <i class="fas fa-eye text-success"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ book.titulo }}</h5>
+                            <p class="card-text text-muted mb-1">{{ book.autor }}</p>
+                            <div class="text-warning mb-2">
+                                <i class="fas fa-star" *ngFor="let star of [1, 2, 3, 4, 5]"></i>
+                            </div>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-success">{{ book.price | currency:'COP':'symbol' }}</span>
+                                <button class="btn btn-success" (click)="addToCart(book)">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

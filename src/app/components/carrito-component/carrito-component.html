@@ -1,0 +1,69 @@
+<section class="container my-5">
+    <h2 class="fw-bold mb-4">Tu carrito de compras</h2>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <ng-container *ngIf="cartItems.length > 0; else emptyCart">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex align-items-center py-3" *ngFor="let item of cartItems; trackBy: trackByItemId">
+                                <img [src]="item.book.image" alt="Portada del libro" class="me-3" style="width: 80px; height: 100px; object-fit: contain;">
+                                <div class="flex-grow-1">
+                                    <h5 class="fw-bold mb-0">{{ item.book.titulo }}</h5>
+                                    <p class="text-muted mb-0">{{ item.book.autor }}</p>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="input-group input-group-sm me-3" style="width: 100px;">
+                                        <button class="btn btn-outline-secondary" type="button" (click)="updateQuantity(item, item.quantity - 1)" [disabled]="item.quantity === 1">-</button>
+                                        <input type="number" class="form-control text-center" [(ngModel)]="item.quantity" (change)="updateQuantity(item, item.quantity)">
+                                        <button class="btn btn-outline-secondary" type="button" (click)="updateQuantity(item, item.quantity + 1)">+</button>
+                                    </div>
+                                    <h6 class="fw-bold text-success mb-0 me-3">{{ item.book.price * item.quantity | currency:'COP':'symbol':'1.0-0' }}</h6>
+                                    <button class="btn btn-outline-danger btn-sm" (click)="removeItem(item)">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-end mt-3">
+                            <button class="btn btn-sm btn-outline-danger" (click)="carritoService.clearCart()">Vaciar Carrito</button>
+                        </div>
+                    </ng-container>
+                    <ng-template #emptyCart>
+                        <div class="text-center p-5">
+                            <p class="lead">Tu carrito está vacío.</p>
+                            <a routerLink="/catalogo" class="btn btn-success mt-3">Explorar libros</a>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Resumen del pedido</h5>
+                    <hr>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Subtotal:
+                            <span>{{ subtotal | currency:'COP':'symbol':'1.0-0' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Impuestos ({{ taxRate * 100 }}%):
+                            <span>{{ subtotal * taxRate | currency:'COP':'symbol':'1.0-0' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center fw-bold">
+                            Total:
+                            <span>{{ total | currency:'COP':'symbol':'1.0-0' }}</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-success w-100 mt-4" [disabled]="cartItems.length === 0">
+                        Proceder al pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

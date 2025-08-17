@@ -1,0 +1,13 @@
+/* src/app/home/components/testimonials/testimonials.component.scss */
+
+.testimonials-section {
+  .testimonial-card {
+    border: 1px solid #e9ecef; 
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}

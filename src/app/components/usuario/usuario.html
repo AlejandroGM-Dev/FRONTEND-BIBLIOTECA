@@ -1,0 +1,52 @@
+<section class="hero-section text-center text-white py-4">
+    <div class="container py-4">
+        <h1 class="display-3 fw-bold mb-4">Panel de Usuario</h1>
+        <p class="lead mb-4">Gestiona tu perfil, tus libros y tus configuraciones.</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <div class="list-group shadow-sm">
+                <a href="#" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-user me-3"></i> Mi Perfil
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-book-open me-3"></i> Mis Libros
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-heart me-3"></i> Mis Favoritos
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-cog me-3"></i> Configuración
+                </a>
+                <a href="#" class="list-group-item list-group-item-action text-danger">
+                    <i class="fas fa-sign-out-alt me-3"></i> Cerrar Sesión
+                </a>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+                    <h5 class="card-title fw-bold mb-4">Información de la Cuenta</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" value="Nombre del Usuario" disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" value="usuario@lexia.com" disabled>
+                        </div>
+                        <div class="col-12">
+                            <label for="miembroDesde" class="form-label">Miembro Desde</label>
+                            <input type="text" class="form-control" id="miembroDesde" value="Enero 2024" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

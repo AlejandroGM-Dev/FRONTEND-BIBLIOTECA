@@ -1,0 +1,110 @@
+.hero-section {
+  padding: 5rem 0;
+  background: linear-gradient(to right, #22c55e, #0d9488);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.hero-text {
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-text {
+    width: 50%;
+    text-align: left;
+  }
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff; /* Texto del título en blanco */
+  line-height: 1.25;
+}
+
+.hero-text h1 span {
+  color: #ffffff; /* El span también en blanco */
+}
+
+.hero-text p {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  color: #ffffff; /* Subtítulo en blanco */
+}
+
+.hero-buttons {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+}
+
+/* Estilos base para ambos botones */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+
+/* Botón principal: "Explorar Catálogo" */
+.btn-primary {
+  background-color: #ffffff; /* Fondo blanco */
+  color: #22c55e; /* Texto verde oscuro */
+  border-color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #f3f4f6; /* Gris claro al pasar el ratón */
+  transform: scale(1.05);
+}
+
+/* Botón secundario: "Más Información" */
+.btn-secondary {
+  background-color: transparent; /* Fondo transparente */
+  color: #ffffff; /* Texto blanco */
+  border-color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #ffffff; /* Fondo blanco al pasar el ratón */
+  color: #22c55e; /* Texto verde al pasar el ratón */
+  transform: scale(1.05);
+}
+
+.hero-image-container {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-image-container {
+    width: 45%;
+  }
+}
+
+.hero-image-container img {
+  max-width: 100%;
+  height: auto;
+}
